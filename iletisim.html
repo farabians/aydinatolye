@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim | AYDIN ATÖLYE - Teklif Al</title>
+    <meta name="description" content="Aydın Atölye ile iletişime geçin. Mobilya projeniz, mutfak, gardırop veya tamir/tadilat ihtiyaçlarınız için hemen fiyat teklifi alın.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <!-- Page Banner Header -->
+    <section class="section" style="padding-top: 160px; padding-bottom: 60px; background-color: var(--dark); border-bottom: 1px solid var(--border);">
+        <div class="container">
+            <span class="eyebrow">İLETİŞİM</span>
+            <h1 class="section-title">Projenizi konuşalım.</h1>
+            <p style="color: rgba(247,244,240,0.7); font-size: 1.1rem; margin-top: 12px;">İhtiyacınızı anlatın, birlikte en doğru çözümü oluşturalım.</p>
+        </div>
+    </section>
+
+    <!-- Contact 2-Column Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Left: Contact Details -->
+                <div class="contact-info-card">
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-info-label">TELEFON</div>
+                        <div class="contact-info-value">+90 (533) 495 39 78</div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-label">WHATSAPP İLE HIZLI TEKLİF</div>
+                        <div class="contact-info-value" style="margin-top: 10px;">
+                            <a href="https://wa.me/905334953978" class="btn btn-primary whatsapp-link" style="padding: 12px 24px; font-size: 0.8rem; background-color: #25D366; border-color: #25D366;">
+                                WHATSAPP İLE YAZIN ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-label">E-POSTA</div>
+                        <div class="contact-info-value">info@aydinatolye.com</div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-label">ATÖLYE ADRESİ</div>
+                        <div class="contact-info-value">Keresteciler Sanayi Sitesi, No: 42, Ümraniye / İstanbul</div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-label">ÇALIŞMA SAATLERİ</div>
+                        <div class="contact-info-value">Pazartesi – Cumartesi: 08:30 – 19:00</div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Form -->
+                <div class="contact-form-wrapper">
+                    <h3 class="section-title" style="font-size: 1.6rem; margin-bottom: 30px;">Teklif & Bilgi Formu</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="fullname">Ad Soyad</label>
+                            <input type="text" id="fullname" class="form-input" placeholder="Adınız ve Soyadınız" required>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Telefon</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="05XX XXX XX XX" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">E-Posta</label>
+                                <input type="email" id="email" class="form-input" placeholder="ornek@domain.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="service">İlgilendiğiniz Hizmet</label>
+                            <select id="service" class="form-select" required>
+                                <option value="" disabled selected>Hizmet Seçiniz...</option>
+                                <option value="mutfak">Özel Üretim Mutfak</option>
+                                <option value="gardirop">Gardırop & Giyinme Odası</option>
+                                <option value="tv-unitesi">TV Ünitesi & Duvar Paneli</option>
+                                <option value="vestiyer">Vestiyer & Antre Mobilyası</option>
+                                <option value="montaj">Mobilya Montajı</option>
+                                <option value="tamir-tadilat">Mobilya Tamiri & Tadilatı</option>
+                                <option value="ozel-tasarim">Özel Tasarım Proje</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Proje Detayları & Mesajınız</label>
+                            <textarea id="message" class="form-textarea" placeholder="Ölçüler, mekan özellikleri veya aklınızdaki proje detaylarını kısaca belirtiniz..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                            MESAJ GÖNDER
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('site-header').outerHTML = html;
+                initHeaderState();
+            });
+
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('site-footer').outerHTML = html;
+            });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
