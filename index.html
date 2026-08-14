@@ -5,11 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AYDIN ATÖLYE | Özel Üretim Mobilya & Mimari Tasarım</title>
     <meta name="description" content="Aydın Atölye — Özgün tasarımlar, kaliteli malzemeler ve ustalılıkla üretilen lüks mobilya çözümleri. Özel ölçü mutfak, gardırop, TV ünitesi ve iç mimari uygulamaları.">
+    <meta name="keywords" content="özel mobilya, mobilya tasarımı, mobilya üreticisi, mutfak mobilyası, gardırop sistemi, tv ünitesi, iç mimari, ahşap mobilya, aydın, izmir">
+    <meta name="author" content="Aydın Atölye">
+    <meta name="robots" content="index, follow">
+    <meta name="canonical" href="https://aydinatulye.com/index.html">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="business.business">
+    <meta property="og:title" content="AYDIN ATÖLYE | Özel Üretim Mobilya & Mimari Tasarım">
+    <meta property="og:description" content="Aydın Atölye — Premium mobilya tasarımı ve ustalıkla yapılan özel üretim çözümleri">
+    <meta property="og:site_name" content="Aydın Atölye">
+    <meta property="og:url" content="https://aydinatulye.com">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Aydın Atölye",
+        "description": "Özel üretim mobilya ve mimari tasarım hizmetleri",
+        "url": "https://aydinatulye.com",
+        "telephone": "+90-XXX-XXX-XXXX",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "TR"
+        },
+        "sameAs": [
+            "https://www.facebook.com/aydinatulye",
+            "https://www.instagram.com/aydinatulye"
+        ],
+        "priceRange": "₺₺₺"
+    }
+    </script>
+    
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <div id="site-header"></div>
+
+    <!-- Welcome Popup Fragment -->
+    <div id="popup-container"></div>
 
     <!-- Hero Section -->
     <section class="hero-section">
@@ -18,13 +54,13 @@
                 
                 <!-- Left Hero Content -->
                 <div class="hero-content">
-                    <span class="hero-brand">AYDIN ATÖLYE</span>
+                    <span class="hero-brand"></span>
                     <h1 class="hero-title">
                         <span>Tasarımın</span>
                         <span>ustalığa dönüşümü.</span>
                     </h1>
                     <p class="hero-description">
-                        Özgün tasarımlar, kaliteli malzemeler ve ustalılıkla üretilen mobilya çözümleri.
+                        <strong>Aydın Atölye</strong> — Özgün tasarımlar, kaliteli malzemeler ve ustalılıkla üretilen mobilya çözümleri.
                     </p>
                     <div class="hero-cta-group">
                         <a href="portfolyo.html" class="btn btn-primary">
@@ -50,11 +86,11 @@
                             <div class="hero-slide-badge">Giyinme Odası & Gardırop</div>
                         </div>
                         <div class="hero-slide">
-                            <img src="assets/hero-03.jpg" alt="Mimari TV Ünitesi">
-                            <div class="hero-slide-badge">TV Ünitesi & Şömine Duvarı</div>
+                            <img src="assets/hero-03.png" alt="Mimari TV Ünitesi">
+                            <div class="hero-slide-badge">TV Ünitesi </div>
                         </div>
                         <div class="hero-slide">
-                            <img src="assets/hero-04.jpg" alt="Ahşap Vestiyer Uygulaması">
+                            <img src="assets/hero-04.png" alt="Ahşap Vestiyer Uygulaması">
                             <div class="hero-slide-badge">Özel Giriş & Vestiyer</div>
                         </div>
                     </div>
@@ -146,7 +182,7 @@
 
                 <a href="portfolyo.html" class="project-card">
                     <div class="project-card-image">
-                        <img src="assets/tv-unit-01.jpg" alt="TV Üniteleri Projesi">
+                        <img src="assets/tv-unit-01.png" alt="TV Üniteleri Projesi">
                     </div>
                     <div class="project-card-info">
                         <h3 class="project-card-title">TV ÜNİTELERİ</h3>
@@ -278,7 +314,7 @@
                     <span class="eyebrow">HAKKIMIZDA</span>
                     <h2 class="section-title" style="margin-bottom: 24px;">İyi bir mobilya, yalnızca iyi görünmez. İyi hissettirir.</h2>
                     <p>
-                        Aydın Atölye olarak, ahşabın doğal sıcaklığını ve modern mimarinin yalın çizgilerini ustalıkla harmanlıyoruz. Seri üretim kalıplarından uzak, tamamen mekanınıza ve ihtiyaçlarınıza özel çözümler tasarlıyoruz.
+                        <strong>Aydın Atölye</strong> olarak, ahşabın doğal sıcaklığını ve modern mimarinin yalın çizgilerini ustalıkla harmanlıyoruz. Seri üretim kalıplarından uzak, tamamen mekanınıza ve ihtiyaçlarınıza özel çözümler tasarlıyoruz.
                     </p>
                     <p>
                         Her bir parçayı yüksek malzeme kalitesi ve titiz işçilik disipliniyle üreterek yıllar boyu keyifle kullanacağınız yaşam alanları sunuyoruz.
@@ -316,6 +352,7 @@
     <div id="site-footer"></div>
 
     <script>
+        // Load header
         fetch('header.html')
             .then(response => response.text())
             .then(html => {
@@ -323,11 +360,51 @@
                 initHeaderState();
             });
 
+        // Load footer
         fetch('footer.html')
             .then(response => response.text())
             .then(html => {
                 document.getElementById('site-footer').outerHTML = html;
             });
+
+        // Load and manage welcome popup
+        fetch('popup.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('popup-container').innerHTML = html;
+                initPopup();
+            });
+
+        function initPopup() {
+            const popup = document.getElementById('welcome-popup');
+            const closeBtn = document.querySelector('.popup-close');
+            const ctaBtn = document.querySelector('.popup-cta');
+            const overlay = document.querySelector('.popup-overlay');
+
+            if (!popup || !closeBtn || !ctaBtn || !overlay) {
+                console.error('Popup elements not found');
+                return;
+            }
+
+            // Show popup on page load if not shown before
+            if (!sessionStorage.getItem('popupShown')) {
+                setTimeout(() => {
+                    popup.classList.add('active');
+                }, 300);
+            }
+
+            // Close popup handlers
+            function closePopup() {
+                popup.classList.remove('active');
+                sessionStorage.setItem('popupShown', 'true');
+            }
+
+            closeBtn.addEventListener('click', closePopup);
+            ctaBtn.addEventListener('click', closePopup);
+
+            // Close popup when clicking overlay
+            overlay.addEventListener('click', closePopup);
+        }
     </script>
     <script src="js/main.js"></script>
 </body>
