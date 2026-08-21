@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initLightboxModal();
     initContactForm();
     initWhatsAppLinks();
+    initScrollAnimations();
 });
 
 function initHeaderState() {
@@ -295,4 +296,81 @@ function initWhatsAppLinks() {
             window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
         });
     });
+}
+
+/**
+ * 8. SCROLL-TRIGGERED ANIMATIONS
+ */
+function initScrollAnimations() {
+    // Intersection Observer için options
+    const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -80px 0px'
+    };
+
+    // Observer callback
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Advantage items
+    const advantageItems = document.querySelectorAll('.advantage-item');
+    advantageItems.forEach((item, index) => {
+        item.classList.add('scroll-animate', `animate-delay-${(index % 5) + 1}`);
+        observer.observe(item);
+    });
+
+    // Project cards
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach((card, index) => {
+        card.classList.add('scroll-animate', `animate-delay-${(index % 5) + 1}`);
+        observer.observe(card);
+    });
+
+    // Service boxes
+    const serviceBoxes = document.querySelectorAll('.service-box');
+    serviceBoxes.forEach((box, index) => {
+        box.classList.add('scroll-animate', `animate-delay-${(index % 5) + 1}`);
+        observer.observe(box);
+    });
+
+    // Process steps
+    const processSteps = document.querySelectorAll('.process-step');
+    processSteps.forEach((step, index) => {
+        step.classList.add('scroll-animate', `animate-delay-${(index % 5) + 1}`);
+        observer.observe(step);
+    });
+
+    // Section titles
+    const sectionTitles = document.querySelectorAll('.section-title');
+    sectionTitles.forEach(title => {
+        title.classList.add('scroll-animate');
+        observer.observe(title);
+    });
+
+    // About section
+    const aboutImage = document.querySelector('.about-image-wrapper');
+    const aboutText = document.querySelector('.about-text-content');
+    
+    if (aboutImage) {
+        aboutImage.classList.add('scroll-animate-left');
+        observer.observe(aboutImage);
+    }
+    
+    if (aboutText) {
+        aboutText.classList.add('scroll-animate-right');
+        observer.observe(aboutText);
+    }
+
+    // CTA Banner
+    const ctaTitle = document.querySelector('.cta-title');
+    if (ctaTitle) {
+        ctaTitle.classList.add('scroll-animate');
+        observer.observe(ctaTitle);
+    }
 }

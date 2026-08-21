@@ -759,7 +759,7 @@ button {
    ========================================================================== */
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 30px;
 }
 
@@ -814,6 +814,30 @@ button {
 
 .service-box:hover .service-number {
     color: var(--accent);
+}
+
+.cta-description {
+    color: rgba(247, 244, 240, 0.7);
+    font-size: 1.1rem;
+    margin: 14px 0 30px;
+}
+
+.cta-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.whatsapp-link {
+    background-color: #25D366;
+    border-color: #25D366;
+}
+
+.whatsapp-link:hover {
+    background-color: #43e47d;
+    border-color: #43e47d;
 }
 
 @media (max-width: 992px) {
@@ -937,6 +961,149 @@ button {
     text-transform: uppercase;
     letter-spacing: 1px;
     color: rgba(247, 244, 240, 0.6);
+}
+
+.reviews-section {
+    background-color: #171717;
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.reviews-note {
+    color: rgba(247, 244, 240, 0.6);
+    margin-top: 16px;
+    font-size: 0.95rem;
+}
+
+.reviews-title {
+    max-width: 1080px;
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--off-white);
+    text-wrap: balance;
+}
+
+.reviews-title span {
+    color: var(--accent);
+}
+
+.reviews-intro {
+    max-width: 540px;
+    margin-top: 22px;
+    color: rgba(247, 244, 240, 0.64);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .reviews-title {
+        max-width: 100%;
+        font-size: clamp(2.3rem, 9vw, 3.4rem);
+    }
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.review-card {
+    min-height: 300px;
+    padding: 38px 34px 30px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(39, 39, 39, 0.96), rgba(25, 25, 25, 0.96));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+}
+
+.review-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 32px;
+    width: 54px;
+    height: 3px;
+    background-color: var(--accent);
+}
+
+.review-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.review-card--featured {
+    background: linear-gradient(145deg, rgba(55, 38, 29, 0.98), rgba(28, 25, 23, 0.98));
+}
+
+.review-quote-mark {
+    position: absolute;
+    top: 13px;
+    right: 28px;
+    color: rgba(217, 125, 77, 0.28);
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.review-stars {
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 5px;
+    margin-bottom: 24px;
+}
+
+.review-card blockquote {
+    color: rgba(247, 244, 240, 0.82);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.review-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.review-project,
+.review-status {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.review-project {
+    color: var(--accent);
+}
+
+.review-status {
+    color: rgba(247, 244, 240, 0.48);
+    text-align: right;
+}
+
+@media (max-width: 992px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-card {
+        min-height: 0;
+    }
 }
 
 @media (max-width: 992px) {
@@ -1527,3 +1694,75 @@ button {
         font-size: 1rem;
     }
 }
+
+/* ==========================================================================
+   SCROLL-TRIGGERED ANIMATIONS
+   ========================================================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scroll Animation Classes */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.scroll-animate.visible {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.scroll-animate-left {
+    opacity: 0;
+    transform: translateX(-30px);
+}
+
+.scroll-animate-left.visible {
+    animation: fadeInLeft 0.6s ease-out forwards;
+}
+
+.scroll-animate-right {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+.scroll-animate-right.visible {
+    animation: fadeInRight 0.6s ease-out forwards;
+}
+
+/* Staggered Delays */
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-5 { animation-delay: 0.5s; }
