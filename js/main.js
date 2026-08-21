@@ -373,4 +373,23 @@ function initScrollAnimations() {
         ctaTitle.classList.add('scroll-animate');
         observer.observe(ctaTitle);
     }
+
+    // Customer reviews and CTA actions
+    const reviewCards = document.querySelectorAll('.review-card');
+    reviewCards.forEach((card, index) => {
+        card.classList.add('scroll-animate', `animate-delay-${(index % 3) + 1}`);
+        observer.observe(card);
+    });
+
+    const reviewsIntro = document.querySelector('.reviews-intro');
+    if (reviewsIntro) {
+        reviewsIntro.classList.add('scroll-animate');
+        observer.observe(reviewsIntro);
+    }
+
+    const ctaActions = document.querySelector('.cta-actions');
+    if (ctaActions) {
+        ctaActions.classList.add('scroll-animate');
+        observer.observe(ctaActions);
+    }
 }
